@@ -1,23 +1,6 @@
 import p5 from "p5";
 
-import {
-    drawGrid,
-    drawAxes,
-    drawLabels,
-    drawRadius,
-
-    drawSin,
-    drawCos,
-    drawTan,
-    drawCot,
-    drawSec,
-    drawCsc,
-
-    plotCircle,
-    plotTheta,
-
-    polarToScreen,
-} from "./helpers.js";
+import * as helpers from "./helpers.js";
 
 let sketch = null;
 
@@ -27,6 +10,15 @@ export function initUnitCircle() {
     }
 
     const submitButton = document.getElementById("submitBtn");
+    const angleInput = document.getElementById("angleInput");
+
+    const thetaDisplay = document.getElementById("theta");
+    const sinDisplay = document.getElementById("sin");
+    const cosDisplay = document.getElementById("cos");
+    const tanDisplay = document.getElementById("tan");
+    const cotDisplay = document.getElementById("cot");
+    const secDisplay = document.getElementById("sec");
+    const cscDisplay = document.getElementById("csc");
 
     const state = {
         scale: 180,
@@ -34,6 +26,21 @@ export function initUnitCircle() {
     };
 
     let draggingTheta = false;
+
+    function updateDOM() {
+        const { theta } = state;
+
+        thetaDisplay.textContent = helpers.formatNumber(theta * (180 / Math.PI)) + "°";
+
+        sinDisplay.textContent = helpers.formatNumber(Math.sin(theta));
+        cosDisplay.textContent = helpers.formatNumber(Math.cos(theta));
+        tanDisplay.textContent = helpers.formatNumber(helpers.getTan(state));
+        cotDisplay.textContent = helpers.formatNumber(helpers.getCot(state));
+        secDisplay.textContent = helpers.formatNumber(helpers.getSec(state));
+        cscDisplay.textContent = helpers.formatNumber(helpers.getCsc(state));
+    }
+
+    updateDOM();
 
     sketch = new p5((p) => {
         p.setup = () => {
@@ -45,24 +52,24 @@ export function initUnitCircle() {
             p.background("#FFFFFF");
             p.translate(p.width / 2, p.height / 2);
 
-            drawGrid(p, state);
-            drawAxes(p);
-            drawLabels(p, state);
-            drawRadius(p, state);
+            helpers.drawGrid(p, state);
+            helpers.drawAxes(p);
+            helpers.drawLabels(p, state);
+            helpers.drawRadius(p, state);
 
-            drawSin(p, state);
-            drawCos(p, state);
-            drawTan(p, state);
-            drawCot(p, state);
-            drawSec(p, state);
-            drawCsc(p, state);
+            helpers.drawSin(p, state);
+            helpers.drawCos(p, state);
+            helpers.drawTan(p, state);
+            helpers.drawCot(p, state);
+            helpers.drawSec(p, state);
+            helpers.drawCsc(p, state);
 
-            plotCircle(p, state);
-            plotTheta(p, state);
+            helpers.plotCircle(p, state);
+            helpers.plotTheta(p, state);
         };
 
         p.mousePressed = () => {
-            const point = polarToScreen(state.theta, state.scale);
+            const point = helpers.polarToScreen(state.theta, state.scale);
 
             const mouseXCentered = p.mouseX - p.width / 2;
             const mouseYCentered = p.mouseY - p.height / 2;
@@ -84,7 +91,7 @@ export function initUnitCircle() {
             const y = p.mouseY - p.height / 2;
 
             state.theta = Math.atan2(-y, x);
-
+            updateDOM();
         };
 
         p.mouseReleased = () => {
@@ -93,8 +100,10 @@ export function initUnitCircle() {
     });
 
     submitButton.addEventListener("click", () => {
-
         state.theta = 
             Number(angleInput.value) * (Math.PI / 180);
+
+        updateDOM();
     });
+
 }

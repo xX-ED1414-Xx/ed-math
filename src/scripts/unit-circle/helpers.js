@@ -229,3 +229,51 @@ export function getStep(scale) {
 
     return 10 * power;
 }
+
+export function getTan(state) {
+    const cos = Math.cos(state.theta);
+
+    if (Math.abs(cos) < 1e-10) {
+        return undefined;
+    }
+
+    return Math.sin(state.theta) / cos;
+}
+
+export function getCot(state) {
+    const sin = Math.sin(state.theta);
+
+    if (Math.abs(sin) < 1e-10) {
+        return undefined;
+    }
+
+    return Math.cos(state.theta) / sin;
+}
+
+export function getSec(state) {
+    const cos = Math.cos(state.theta);
+
+    if (Math.abs(cos) < 1e-10) {
+        return undefined;
+    }
+
+    return 1 / cos;
+}
+
+export function getCsc(state) {
+    const sin = Math.sin(state.theta);
+
+    if (Math.abs(sin) < 1e-10) {
+        return undefined;
+    }
+
+    return 1 / sin;
+}
+
+export function formatNumber(value) {
+    if (value === undefined) {
+        return "Undefined";
+    }
+    
+    return Number(value.toFixed(4));
+}
